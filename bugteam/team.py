@@ -125,7 +125,7 @@ def summary(state: TeamState) -> str:
     facts_input = "\n\n".join(facts(state))
     prompt = REPORT_PROMPT.format(facts=facts_input)
     reply = retry(config.chat().invoke, prompt)
-    return text_of(reply)
+    return text_of(reply).strip()
 
 
 def report(state: TeamState) -> dict:
